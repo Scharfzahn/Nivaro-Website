@@ -7,7 +7,16 @@ var BOARDS=[["spielzeit","Spielzeit"],["coins","Coins"],["geld","SMP-Geld"],["du
 var current="spielzeit",info=null,failed=false,token=null,poll=null,ends=0;
 try{token=localStorage.getItem("nivaro-token")}catch(e){}
 function keep(t){token=t;try{t?localStorage.setItem("nivaro-token",t):localStorage.removeItem("nivaro-token")}catch(e){}}
-function api(path,method){return fetch(path,{method:method||"GET",headers:token?{"X-Token":token}:{}}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+// Vorschau auf GitHub Pages: dort läuft kein PHP, deshalb Beispieldaten. Auf nivaromc.de ist das aus.
+var demo=/\.github\.io$/.test(location.hostname),demoAsked=0;
+function demoApi(path){
+  var a=path.split("a=")[1],list=function(v){return v.map(function(n,i){return{name:"Beispiel"+(i+1),rank:["owner","vip","builder","spieler","spieler"][i],value:n}})};
+  if(a==="info")return{online:12,players:148,discord:"",pictures:[],boards:{spielzeit:list([1840,1322,905,410,95]),coins:list([5200,4100,1800,900]),geld:list([98000,45500,12000]),duels:list([42,31,12,5]),bedwars:[]}};
+  if(a==="start"){demoAsked=0;return{token:"vorschau",code:"BEISPIEL"}}
+  if(a==="me")return++demoAsked<2?{linked:false}:{linked:true,name:"Beispiel1",rank:"owner",spielzeit:1840,coins:5200,geld:98000,duels:42,bedwars:7};
+  return{};
+}
+function api(path,method){if(demo)return Promise.resolve(demoApi(path));return fetch(path,{method:method||"GET",headers:token?{"X-Token":token}:{}}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
 function show(v,key){
   if(key==="spielzeit"){return Math.floor(v/60)+"h "+(v%60)+"m"}
   return v.toLocaleString("de-DE");
@@ -116,6 +125,7 @@ $("copy").onclick=function(){
 $("logout").onclick=function(){
   api("api.php?a=logout","POST").catch(function(){}).then(function(){keep(null);$("logged-in").hidden=true;$("logged-out").hidden=false;$("code-box").hidden=true;$("plate-name").textContent="Dein Name";badge($("plate-rank"),"spieler")});
 };
+if(demo){var note=el("p","demo","Design-Vorschau mit Beispieldaten");document.body.append(note)}
 refresh();profile();
 setInterval(function(){if(document.hidden)return;refresh();if(!$("logged-in").hidden)profile()},10000);
 
