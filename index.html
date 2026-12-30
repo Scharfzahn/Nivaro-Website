@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nivaro Netzwerk</title>
+<meta name="description" content="Nivaro ist ein Minecraft-Netzwerk mit SMP, Bedwars, Duels, Schach und Fußball.">
+<meta name="theme-color" content="#0b1430">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nivaro Netzwerk">
+<meta property="og:description" content="SMP, Duels, Minigames. Ein Netzwerk, deine Freunde.">
+<meta property="og:url" content="https://nivaromc.de/">
+<meta property="og:image" content="https://nivaromc.de/img/teilen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/nivaro-block.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#modi">Zum Inhalt</a>
+<nav aria-label="Hauptmenü">
+  <a href="#modi">Spielmodi</a><a href="#bestenlisten">Bestenlisten</a><a href="#profil">Mein Profil</a><a href="#einblicke">Einblicke</a>
+  <span class="counter"><i></i><b data-online>–</b>&nbsp;online</span>
+</nav>
+
+<header id="start">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="menu">
+    <div class="left">
+      <h1><img class="logo" src="img/logo.webp" width="1042" height="477" alt="Nivaro Netzwerk"></h1>
+      <a class="feature" href="#modi">
+        <img src="img/smp.webp" width="1200" height="900" alt="">
+        <span class="strip">Entdecke unser SMP</span>
+      </a>
+      <a class="leader" href="#bestenlisten">
+        <span class="leader-in">
+          <img src="img/figur2.webp" width="168" height="400" alt="">
+          <span><small id="lead-label">Bestenlisten</small><strong id="lead-name">Wer führt?</strong></span>
+        </span>
+      </a>
+    </div>
+
+    <div class="center">
+      <img class="hero-figure" src="img/figur5.webp" width="177" height="381" alt="Ritter, eine der eigenen Figuren von Nivaro">
+      <a class="plate" href="#profil">
+        <img id="plate-rank" src="img/rank_spieler.png" alt="Spieler">
+        <span id="plate-name">Dein Name</span>
+      </a>
+      <a class="gold big" data-discord href="https://discord.gg/SxCm87GRJ" target="_blank" rel="noopener">Jetzt spielen<svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h2v1h1v1h1v1h1v1h1v1h1v2H6v1H5v1H4v1H3v1H2v1H0z"/></svg></a>
+      <p class="hint">Server-IP und Infos gibt es im Discord.</p>
+    </div>
+
+    <div class="right">
+      <h2>Spielmodi</h2>
+      <ul class="slabs">
+        <li><a class="slab" href="#smp"><img src="img/smp.webp" alt="">SMP</a></li>
+        <li><a class="slab" href="#bedwars"><img src="img/bedwars.webp" alt="">Bedwars</a></li>
+        <li><a class="slab" href="#duels"><img src="img/duels.webp" alt="">Duels</a></li>
+        <li><a class="slab" href="#schach"><img src="img/schach.webp" alt="">Schach</a></li>
+        <li><a class="slab" href="#fussball"><img src="img/fussball.webp" alt="">Fussball</a></li>
+      </ul>
+      <a class="gold" href="#profil">Konto verknüpfen</a>
+      <p class="hint" id="total-line" hidden><b id="total"></b> Spieler waren schon da</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="modi">
+  <h2 class="title">Spielmodi</h2>
+  <div class="modes">
+    <article class="mode wide" id="smp" style="--c:#18b05c;--bg:#78afeb">
+      <img src="img/smp.webp" width="1200" height="900" loading="lazy" alt="Die schwebende Spawn-Insel vom SMP">
+      <div><h3>SMP</h3><p>Überleben mit Freunden: eigene Spawn-Insel, Shop, Auktionshaus, Aufträge, Geld und Zufalls-Teleport.</p></div>
+    </article>
+    <article class="mode wide" id="bedwars" style="--c:#227ef0;--bg:#78a0d7">
+      <img src="img/bedwars.webp" width="1200" height="840" loading="lazy" alt="Die Bedwars-Lobby mit ihren Inseln">
+      <div><h3>Bedwars</h3><p>Vier Inseln, Bronze, Silber und Gold. Schütz dein Bett und hol dir die anderen.</p></div>
+    </article>
+    <article class="mode" id="duels" style="--c:#d2313c;--bg:#383f47">
+      <img src="img/duels.webp" width="655" height="500" loading="lazy" alt="Duels-Logo mit Schwert, Bogen, Axt, Goldapfel und Sumo">
+      <div><h3>Duels</h3><p>Eins gegen eins in eigenen Arenen, mit Kits und Wertung.</p></div>
+    </article>
+    <article class="mode" id="schach" style="--c:#7b4bd8;--bg:#1c2846">
+      <img src="img/schach.webp" width="850" height="610" loading="lazy" alt="Ein großes Schachbrett aus Blöcken">
+      <div><h3>Schach</h3><p>Gegen Freunde oder den Computer.</p></div>
+    </article>
+    <article class="mode" id="fussball" style="--c:#18804a;--bg:#121e36">
+      <img src="img/fussball.webp" width="1200" height="750" loading="lazy" alt="Das Fußballstadion mit vollen Rängen">
+      <div><h3>Fussball</h3><p>Ein ganzes Stadion in der Lobby.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="bestenlisten">
+  <h2 class="title">Bestenlisten</h2>
+  <div class="boards">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Bestenliste wählen"></div>
+    <div id="board" role="tabpanel" aria-live="off"><p class="empty">Bestenliste wird geladen…</p></div>
+  </div>
+</section>
+
+<section id="profil">
+  <h2 class="title">Mein Profil</h2>
+  <div class="panel" id="logged-out">
+    <p class="lead">Verknüpfe dein Minecraft-Konto und sieh hier deine Spielzeit, Coins und Siege.</p>
+    <ol class="steps">
+      <li>Hol dir hier deinen Code.</li>
+      <li>Geh auf den Server.</li>
+      <li>Schreib dem NivaroBot den Befehl in den Chat.</li>
+    </ol>
+    <button class="gold" id="get-code" type="button">Code holen</button>
+    <div id="code-box" hidden>
+      <div class="cmd"><code id="command"></code><button class="slab-btn" id="copy" type="button">Kopieren</button></div>
+      <p class="small"><span id="code-time" role="status">Der Code gilt 10 Minuten.</span> Gib ihn niemandem weiter und tippe keinen Code ein, den dir jemand anderes schickt.</p>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </div>
+  <div class="panel" id="logged-in" hidden>
+    <div class="who"><img id="rank" alt=""><h3 id="name"></h3></div>
+    <div class="stats">
+      <div><span>Spielzeit</span><b id="s-spielzeit">–</b></div>
+      <div><span>Coins</span><b id="s-coins">–</b></div>
+      <div><span>SMP-Geld</span><b id="s-geld">–</b></div>
+      <div><span>Duel-Siege</span><b id="s-duels">–</b></div>
+      <div><span>Bedwars-Siege</span><b id="s-bedwars">–</b></div>
+    </div>
+    <button class="red-btn" id="logout" type="button">Trennen</button>
+  </div>
+</section>
+
+<section id="einblicke">
+  <h2 class="title">Einblicke</h2>
+  <div class="gallery" id="gallery">
+    <figure class="wide"><img src="img/lobby_oben.webp" width="1787" height="985" loading="lazy" alt="Die Winterlobby von oben"><figcaption>Unsere Winterlobby von oben</figcaption></figure>
+    <figure><img src="img/bestenlisten.webp" width="1066" height="878" loading="lazy" alt="Bestenlisten in der Lobby"><figcaption>Bestenlisten in der Lobby</figcaption></figure>
+    <figure><img src="img/kisten.webp" width="1450" height="876" loading="lazy" alt="Kisten in der Lobby"><figcaption>Kisten</figcaption></figure>
+    <figure class="fit"><img src="img/lobby.webp" width="715" height="505" loading="lazy" alt="Spielmodus-Menü"><figcaption>Lobby-Menü</figcaption></figure>
+    <figure class="fit snowy"><img src="img/npcs.webp" width="1057" height="405" loading="lazy" alt="Eigene NPC-Figuren"><figcaption>Eigene NPCs</figcaption></figure>
+    <figure class="fit snowy wide low"><img src="img/moebel.webp" width="965" height="299" loading="lazy" alt="3D-Möbel"><figcaption>3D-Möbel</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-links">
+    <a class="gold" data-discord href="https://discord.gg/SxCm87GRJ" target="_blank" rel="noopener">Zum Discord</a>
+    <a class="mail" href="mailto:info.nivaro@nivaromc.de">info.nivaro@nivaromc.de</a>
+  </div>
+  <p>Nivaro Netzwerk · Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
+  <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+
+<dialog id="zoom" aria-label="Bild groß ansehen"><img alt=""><p></p><button class="red-btn" type="button">Schließen</button></dialog>
+<script src="app.js?v=2"></script>
+</body>
+</html>
