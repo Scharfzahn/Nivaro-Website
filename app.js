@@ -144,7 +144,7 @@ if("IntersectionObserver" in window){
       if(a.getAttribute("href")==="#"+e.target.id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
     });
   })},{rootMargin:"-45% 0px -50% 0px"});
-  document.querySelectorAll("#start,main section").forEach(function(e){spy.observe(e)});
+  document.querySelectorAll("nav a").forEach(function(a){var e=$(a.getAttribute("href").slice(1));if(e)spy.observe(e)});
 }
 // Schnee: läuft nur, solange der Startbildschirm zu sehen ist
 var c=$("snow"),x=c.getContext("2d"),flakes=[],sparks=[],running=false;
@@ -193,7 +193,7 @@ if(!calm&&"IntersectionObserver" in window){
       t.addEventListener("animationend",function(){t.classList.remove("pop")},{once:true});
     });
   },{rootMargin:"0px 0px -8% 0px"});
-  document.querySelectorAll(".title,.mode,.tabs button,#board,.steps li,figure").forEach(function(e){
+  document.querySelectorAll(".title,.world-art,.world-text>*,.kit,.spot,.tabs button,#board,.steps li,figure,details").forEach(function(e){
     if(e.getBoundingClientRect().top<innerHeight)return;
     e.classList.add("wait");io.observe(e);
   });
@@ -201,4 +201,54 @@ if(!calm&&"IntersectionObserver" in window){
 if(!calm)new IntersectionObserver(function(e){
   var on=e[e.length-1].isIntersecting;if(on&&!running){running=true;requestAnimationFrame(fall)}else if(!on)running=false;
 }).observe(c);
+
+// Duels: Kit in der Leiste wählen, wie im Spiel auch mit den Tasten 1 bis 5
+var slots=[].slice.call($("hotbar").children);
+function kit(b){
+  slots.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  var i=$("kit-img");i.src=b.querySelector("img").src;i.classList.remove("swap");void i.offsetWidth;i.classList.add("swap");
+  $("kit-name").textContent=b.dataset.kit;$("kit-line").textContent=b.dataset.line;
+}
+slots.forEach(function(b){b.onclick=function(){kit(b)}});
+addEventListener("keydown",function(e){
+  var b=slots[e.key-1];if(!b||e.ctrlKey||e.metaKey||e.altKey)return;
+  var r=$("duels").getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)kit(b);
+});
+// Schneeballschlacht
+var stage=$("stage"),men=[].slice.call(stage.children),playing=false,hits=0,best=0;
+function splash(px,py){
+  if(calm)return;
+  var o=stage.getBoundingClientRect();
+  for(var i=0;i<14;i++){
+    var s=el("i","bit"),w=Math.random()*6.283,d=30+Math.random()*70,z=5+Math.floor(Math.random()*3)*4;
+    s.style.cssText="left:"+(px-o.left)+"px;top:"+(py-o.top)+"px;width:"+z+"px;height:"+z+"px";stage.append(s);
+    s.animate([{transform:"none",opacity:1},{transform:"translate("+Math.cos(w)*d+"px,"+(Math.sin(w)*d+40)+"px)",opacity:0}],{duration:450,easing:"ease-out"}).onfinish=function(){this.effect.target.remove()};
+  }
+}
+function down(m){m.classList.remove("up");m.tabIndex=-1}
+function hit(m,px,py){
+  if(!playing||!m.classList.contains("up"))return;
+  hits++;down(m);splash(px,py);tell();
+}
+var gameEnd=0;
+function tell(){$("game-text").textContent=hits+" Treffer"+", noch "+Math.max(0,Math.ceil((gameEnd-Date.now())/1000))+" Sekunden"}
+men.forEach(function(m){
+  m.addEventListener("pointerdown",function(e){hit(m,e.clientX,e.clientY)});
+  m.addEventListener("click",function(e){if(!e.detail){var r=m.getBoundingClientRect();hit(m,r.left+r.width/2,r.top+r.height/3)}});
+});
+$("game-start").onclick=function(){
+  if(playing)return;
+  playing=true;hits=0;gameEnd=Date.now()+20000;stage.classList.add("on");men.forEach(down);$("game-start").disabled=true;tell();
+  (function next(){
+    var left=gameEnd-Date.now();
+    if(left<=0){
+      playing=false;stage.classList.remove("on");men.forEach(down);$("game-start").disabled=false;$("game-start").textContent="Nochmal";
+      $("game-text").textContent=hits+" Treffer."+(hits>best&&best?" Neuer Rekord!":best>=hits&&best?" Dein Rekord ist "+best+".":" Schaffst du mehr?");best=Math.max(best,hits);return;
+    }
+    tell();
+    var free=men.filter(function(m){return !m.classList.contains("up")}),m=free[Math.floor(Math.random()*free.length)];
+    if(m){m.classList.add("up");m.tabIndex=0;clearTimeout(m.t);m.t=setTimeout(function(){down(m)},700+left/20000*600)}
+    setTimeout(next,340+left/20000*330);
+  })();
+};
 })();

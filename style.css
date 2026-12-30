@@ -73,16 +73,6 @@ header::after{content:"";position:absolute;inset:0;background:linear-gradient(90
 main{padding:0 4vw 90px}
 section{max-width:1160px;margin:0 auto;padding-top:84px}
 
-/* Spielmodi */
-.modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
-.mode{grid-column:span 2;display:flex;flex-direction:column;border:5px solid var(--ink);border-bottom-width:11px;background:var(--bg)}
-.mode.wide{grid-column:span 3}
-.mode img{width:100%;height:230px;object-fit:contain}
-.mode.wide img{height:360px}
-.mode div{flex:1;background:var(--c);box-shadow:inset 0 5px 0 #ffffff40;padding:22px 20px 18px}
-.mode h3{font-size:28px;margin-bottom:10px}
-.mode p{text-shadow:1px 1px 0 #0006}
-
 /* Bestenlisten */
 .boards{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
 .tabs{display:grid;gap:12px;align-content:start}
@@ -119,15 +109,12 @@ code{font:32px/1.2 Pixel,monospace;background:var(--ink);padding:14px 20px;color
 .stats span{display:block;color:var(--ice);margin-bottom:6px}
 .stats b{font-size:26px}
 
-/* Einblicke */
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-figure{display:flex;flex-direction:column;border:5px solid var(--ink);border-bottom-width:11px;background:#101a3a}
-figure.wide{grid-column:1/-1}
-figure button{display:block;flex:1;width:100%;border:0;background:none;cursor:zoom-in}
-figure img{width:100%;height:330px;object-fit:cover}
-figure.wide img{height:min(560px,56vw)}
+/* Einblicke: Filmstreifen über die ganze Breite */
+.gallery{display:flex;gap:18px;margin:0 calc(50% - 50vw);padding:4px max(4vw,calc(50vw - 580px)) 18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(4vw,calc(50vw - 580px));scrollbar-color:#4c70b4 #060a1e}
+figure{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;border:5px solid var(--ink);border-bottom-width:11px;background:#101a3a}
+figure button{display:block;flex:1;border:0;background:none;cursor:zoom-in}
+figure img{height:clamp(240px,46vw,430px);width:auto;max-width:84vw;object-fit:cover}
 figure.fit img{object-fit:contain;padding:18px}
-figure.wide.low img{height:min(300px,40vw)}
 figure.snowy{background:linear-gradient(#a9cdf5,#eaf2fc)}
 figcaption{background:var(--slab);box-shadow:inset 0 5px 0 var(--slab-hi);padding:15px 16px 11px}
 dialog{margin:auto;max-width:min(1500px,96vw);border:5px solid var(--ink);background:#102854;color:#fff;padding:16px;text-align:center}
@@ -146,6 +133,68 @@ footer p{margin-top:12px}
 .legal h3{font-size:19px;line-height:1.35;margin:30px 0 10px}
 .legal h3:first-child{margin-top:0}
 .legal p+p{margin-top:12px}
+
+/* Ein Tag im Spiel: SMP am Tag, Bedwars am Abend, Duels in der Nacht */
+.world{position:relative;max-width:none;margin:0 calc(50% - 50vw);padding:90px max(5vw,calc(50vw - 600px)) 110px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px 5vw;align-items:center;background:var(--sky)}
+/* gezackte Kante nach oben */
+.world::before,.snowfight::before{content:"";position:absolute;left:0;right:0;top:-29px;height:30px;background:var(--edge);-webkit-mask:url(img/schnee.svg) 0 0/120px 30px repeat-x;mask:url(img/schnee.svg) 0 0/120px 30px repeat-x;transform:scaleY(-1)}
+.world h2,.snowfight h2,#fragen h2{font-size:clamp(46px,9vw,112px);line-height:.95;margin-bottom:26px;text-shadow:.07em .07em 0 #0b1430}
+.world-text{position:relative;z-index:1}
+.world-text>p{font-size:clamp(24px,2.2vw,30px);max-width:24em}
+.day{--sky:linear-gradient(#5b9be0 0 14%,#6ba6e6 14% 32%,#78afeb 32% 60%,#90bff0 60% 82%,#a9cdf5 82%);--edge:#5b9be0;color:#0b1430}
+.day h2{color:#fff}
+.day .world-art{width:124%;max-width:none;margin:-60px -14% -30px -10%}
+.dusk{--sky:linear-gradient(#3b1f5c 0 16%,#5b2566 16% 34%,#8d2f62 34% 52%,#c4475a 52% 70%,#e87450 70% 86%,#f6a457 86%);--edge:#3b1f5c;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.dusk .world-art{width:112%;max-width:none;margin-left:-12%}
+.night{--sky:radial-gradient(#fff 0 1px,transparent 2px) 0 0/170px 130px,radial-gradient(#ffffff90 0 1px,transparent 2px) 60px 70px/110px 190px,linear-gradient(#0a0a1c,#1c0d1e);--edge:#0a0a1c;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.lobby{--sky:linear-gradient(#0c1838,#132a5c);--edge:#0c1838;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 24px;padding-bottom:130px}
+.sun{position:absolute;width:86px;height:86px;background:#fff6c2;box-shadow:0 0 0 14px #ffe98a90,0 0 0 34px #ffe98a40}
+.day .sun{right:7vw;top:64px}
+.dusk .sun{width:150px;height:150px;background:#ffd36b;right:20vw;bottom:0;box-shadow:0 0 0 20px #ffb25a70,0 0 0 52px #ff9a5a38}
+.bronze{color:#ffb07a}.silver{color:#e6ecf5}.goldt{color:#ffd84a}
+.signs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.signs li{background:#8a5a34;color:#fff;border:4px solid #3a2413;box-shadow:inset 0 4px 0 #b07a4a;padding:6px 14px 5px;text-shadow:2px 2px 0 #3a2413}
+.hotbar{display:inline-flex;margin-top:28px;border:5px solid #000;background:#6d7078;padding:4px;max-width:100%}
+.hotbar button{width:clamp(54px,7vw,92px);aspect-ratio:1;padding:10px;background:#2a2733;border:4px solid #8b8e97;cursor:pointer}
+.hotbar button:hover{background:#403b4e}
+.hotbar button[aria-pressed=true]{outline:6px solid #fff;outline-offset:-1px;z-index:1;position:relative;background:#403b4e}
+.hotbar img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.kit{display:grid;justify-items:center;text-align:center;gap:10px}
+.kit img{height:clamp(170px,22vw,290px);width:auto;image-rendering:pixelated;margin-bottom:14px}
+.kit strong{font:clamp(30px,4vw,48px)/1 var(--block);text-shadow:.1em .1em 0 #d2313c}
+.lobby .world-text{grid-column:1/-1;margin-bottom:6px}
+.spot h3{font-size:34px;margin-bottom:6px}
+.football{grid-column:1/8}
+.football img{margin-bottom:18px}
+.chess{grid-column:8/13;align-self:end;margin-top:-120px}
+.chess img{margin-bottom:18px}
+.chests{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;gap:36px;align-items:center;margin-top:44px}
+.chests img{width:100%;border:5px solid var(--ink);border-bottom-width:11px}
+main .band{margin-top:0}
+.board-note{margin-top:26px;color:var(--ice);text-align:right}
+#fragen{display:grid;grid-template-columns:4fr 7fr;gap:40px;padding-bottom:60px}
+#fragen h2{font-size:clamp(40px,5.500vw,68px)}
+details{border-bottom:5px solid #26407c;padding:16px 0}
+details:first-child{padding-top:0}
+summary{font-size:29px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:26px/1.2 Block,sans-serif;color:var(--blue-hi)}
+details[open] summary::after{content:"-"}
+details p{margin-top:8px;color:#c6d4ee;max-width:38em}
+.dusk h2{font-size:clamp(46px,7.200vw,96px)}
+#profil .title,#einblicke .title{text-align:left;font-size:clamp(40px,5.500vw,68px);text-shadow:.07em .07em 0 #0b1430}
+/* Schneeballschlacht */
+.snowfight{position:relative;max-width:none;padding:70px 5vw 0;text-align:center;background:#1d4b96;--edge:#1d4b96}
+.snowfight h2{font-size:clamp(30px,6vw,74px)}
+.snowfight p{margin-bottom:20px;font-size:26px;text-shadow:2px 2px 0 #0b1430}
+.gold:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.stage{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:900px;height:clamp(170px,30vw,300px);margin:26px auto 0;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stage button{border:0;background:none;height:100%;display:flex;justify-content:center;align-items:flex-end;padding:0;translate:0 6%;transition:translate .14s steps(4)}
+.stage.on{cursor:crosshair}
+.stage.on button{translate:0 105%;cursor:crosshair}
+.stage.on button.up{translate:0 6%}
+.stage img{height:92%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.bit{position:absolute;background:#fff;pointer-events:none}
 
 @media(max-width:1020px){
  .menu{grid-template-columns:1fr 1fr;padding-top:26px}
@@ -178,8 +227,6 @@ main{overflow-x:clip}
 .pod .val{padding:0;font-size:clamp(17px,2vw,24px)}
 .pod-rank{order:3;height:26px;width:auto;image-rendering:pixelated;margin-top:12px}
 .pod .player{order:4;display:block;max-width:100%;margin-top:6px}
-.crew{position:relative;max-width:820px;margin:0 auto -8px;padding:0 5vw}
-.crew img{width:100%}
 footer{position:relative}
 footer::before{content:"";position:absolute;left:0;right:0;top:-6px;height:30px;background:url(img/schnee.svg) 0 0/120px 30px repeat-x}
 footer{padding-top:64px}
@@ -210,13 +257,6 @@ footer{padding-top:64px}
  section{padding-top:56px}
  .band{margin-top:60px;padding-bottom:60px}
  .title{margin-bottom:24px;font-size:31px}
- /* Karten zum Wischen */
- .swipe{display:flex;gap:14px;margin:0 -16px;padding:0 16px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
- .swipe::-webkit-scrollbar{display:none}
- .swipe>*{flex:0 0 82%;scroll-snap-align:start}
- .mode img,.mode.wide img{height:230px;object-fit:contain}
- .mode div{padding:20px 16px 14px}
- figure img,figure.wide img,figure.wide.low img{height:240px}
  .boards{grid-template-columns:minmax(0,1fr);gap:26px}
  .tabs{display:flex;gap:10px;margin:0 -16px;padding:5px 21px 5px;overflow-x:auto;scrollbar-width:none}
  .tabs::-webkit-scrollbar{display:none}
@@ -246,6 +286,26 @@ footer{padding-top:64px}
  .stats b{font-size:22px}
  dialog{padding:10px}
 }
+@media(max-width:860px){
+ .world,.dusk,.night{grid-template-columns:minmax(0,1fr);padding:56px 18px 84px;gap:26px}
+ .world h2{margin-bottom:16px}
+ .day .world-art{width:112%;margin:0 -6% -20px}
+ .dusk .world-text{order:-1}
+ .dusk .world-art{width:116%;margin:0 -8%}
+ .day .sun{width:40px;height:40px;right:26px;top:34px;box-shadow:0 0 0 7px #ffe98a90,0 0 0 15px #ffe98a40}
+ .dusk .sun{width:100px;height:100px;right:12vw}
+ .hotbar{display:flex}.hotbar button{flex:1;width:auto;min-width:0;padding:7px}
+ .kit img{height:170px}
+ .football,.chess,.chests{grid-column:1/-1;margin-top:0}
+ .chess{width:82%;justify-self:end}
+ .chests{grid-template-columns:minmax(0,1fr);gap:18px}
+ .board-note{text-align:left}
+ #fragen{grid-template-columns:minmax(0,1fr);gap:0}
+ summary{font-size:26px}
+ .snowfight{padding:44px 14px 0}
+ .snowfight h2{font-size:7.300vw}
+ .snowfight .gold{width:100%;max-width:380px}
+}
 /* Handy quer */
 @media(max-height:500px) and (max-width:1020px) and (orientation:landscape){
  .menu{display:block;min-height:0;padding:20px 5vw 24px}
@@ -270,13 +330,13 @@ footer{padding-top:64px}
 .gold:hover svg{translate:8px 0}
 .slab{transition:translate .15s}
 .slab:hover,.slab:focus-visible{translate:-10px 0}
-.slab img,.feature img,.mode img,figure img{transition:scale .25s}
+.slab img,.feature img,figure img{transition:scale .25s}
 .slab:hover img{scale:1.12}
-.feature,.mode,figure{overflow:hidden}
-.feature .strip,.mode div,figcaption{position:relative}
-.feature:hover img,.mode:hover img,figure:hover img{scale:1.06}
-.leader,.plate,.mode{transition:translate .15s}
-.leader:hover,.plate:hover,.mode:hover{translate:0 -5px}
+.feature,figure{overflow:hidden}
+.feature .strip,figcaption{position:relative}
+.feature:hover img,figure:hover img{scale:1.06}
+.leader,.plate{transition:translate .15s}
+.leader:hover,.plate:hover{translate:0 -5px}
 .counter i{animation:blink 1.4s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(prefers-reduced-motion:no-preference){
@@ -295,6 +355,8 @@ footer{padding-top:64px}
  .slabs li:nth-child(1){animation-delay:.35s}.slabs li:nth-child(2){animation-delay:.43s}.slabs li:nth-child(3){animation-delay:.51s}.slabs li:nth-child(4){animation-delay:.59s}.slabs li:nth-child(5){animation-delay:.67s}
  .right .gold{animation:pop .4s .95s cubic-bezier(.3,1.7,.5,1) backwards}
  .gold::after{animation:shine 4.500s 2s linear infinite}
+ .swap{animation:swap .35s cubic-bezier(.3,1.7,.5,1)}
+ .world .sun{animation:glow 3s steps(3) infinite alternate}
  .wait{opacity:0}
  .pop{animation:pop-up .5s calc(var(--i,0)*80ms) cubic-bezier(.2,1.4,.4,1) backwards}
  .play .p3{animation:rise .5s .1s cubic-bezier(.2,1.3,.4,1) backwards}
@@ -317,7 +379,9 @@ footer{padding-top:64px}
 @keyframes pop{from{scale:.6;opacity:0}}
 @keyframes pop-up{from{translate:0 50px;scale:.94;opacity:0}}
 @keyframes rise{from{translate:0 90px;opacity:0}}
+@keyframes swap{from{scale:.5;rotate:-25deg}}
+@keyframes glow{to{scale:1.08}}
 @keyframes fill{from{width:0}}
 @keyframes shine{0%{background-position:130% 0}22%,100%{background-position:-30% 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#snow{display:none}*,::before,::after{animation:none!important;transition:none!important}}
-@media(hover:none){.slab:hover,.leader:hover,.plate:hover,.mode:hover,.gold:hover{translate:none}.mode:hover img,figure:hover img,.feature:hover img{scale:none}}
+@media(hover:none){.slab:hover,.leader:hover,.plate:hover,.gold:hover{translate:none}figure:hover img,.feature:hover img{scale:none}}

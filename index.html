@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/nivaro-block.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#modi">Zum Inhalt</a>
@@ -35,7 +35,7 @@
     <div class="left">
       <h1><img class="logo" src="img/logo.webp" width="1042" height="477" alt="Nivaro Netzwerk"></h1>
       <a class="feature" href="#modi">
-        <img src="img/smp.webp" width="1200" height="900" alt="">
+        <img src="img/smp.webp" alt="">
         <span class="strip">Entdecke unser SMP</span>
       </a>
       <a class="leader" href="#bestenlisten">
@@ -72,31 +72,66 @@
 </header>
 
 <main>
-<section id="modi">
-  <h2 class="title">Spielmodi</h2>
-  <div class="modes swipe" tabindex="0" role="group" aria-label="Spielmodi, seitlich wischbar">
-    <article class="mode wide" id="smp" style="--c:#18b05c;--bg:#78afeb">
-      <img src="img/smp.webp" width="1200" height="900" loading="lazy" alt="Die schwebende Spawn-Insel vom SMP">
-      <div><h3>SMP</h3><p>Überleben mit Freunden: eigene Spawn-Insel, Shop, Auktionshaus, Aufträge, Geld und Zufalls-Teleport.</p></div>
-    </article>
-    <article class="mode wide" id="bedwars" style="--c:#227ef0;--bg:#78a0d7">
-      <img src="img/bedwars.webp" width="1200" height="840" loading="lazy" alt="Die Bedwars-Lobby mit ihren Inseln">
-      <div><h3>Bedwars</h3><p>Vier Inseln, Bronze, Silber und Gold. Schütz dein Bett und hol dir die anderen.</p></div>
-    </article>
-    <article class="mode" id="duels" style="--c:#d2313c;--bg:#383f47">
-      <img src="img/duels.webp" width="655" height="500" loading="lazy" alt="Duels-Logo mit Schwert, Bogen, Axt, Goldapfel und Sumo">
-      <div><h3>Duels</h3><p>Eins gegen eins in eigenen Arenen, mit Kits und Wertung.</p></div>
-    </article>
-    <article class="mode" id="schach" style="--c:#7b4bd8;--bg:#1c2846">
-      <img src="img/schach.webp" width="850" height="610" loading="lazy" alt="Ein großes Schachbrett aus Blöcken">
-      <div><h3>Schach</h3><p>Gegen Freunde oder den Computer.</p></div>
-    </article>
-    <article class="mode" id="fussball" style="--c:#18804a;--bg:#121e36">
-      <img src="img/fussball.webp" width="1200" height="750" loading="lazy" alt="Das Fußballstadion mit vollen Rängen">
-      <div><h3>Fussball</h3><p>Ein ganzes Stadion in der Lobby.</p></div>
-    </article>
+<div id="modi">
+<section class="world day" id="smp">
+  <i class="sun" aria-hidden="true"></i>
+  <div class="world-text">
+    <h2>SMP</h2>
+    <p>Überleben mit Freunden. Du startest auf unserer Spawn-Insel, und von da aus geht es per Zufalls-Teleport raus in die Welt.</p>
+    <ul class="signs">
+      <li>Shop</li><li>Auktionshaus</li><li>Aufträge</li><li>Geld</li><li>Zufalls-Teleport</li>
+    </ul>
+  </div>
+  <img class="world-art" src="img/smp.webp" loading="lazy" alt="Die schwebende Spawn-Insel vom SMP">
+</section>
+
+<section class="world dusk" id="bedwars">
+  <i class="sun" aria-hidden="true"></i>
+  <img class="world-art" src="img/bedwars.webp" loading="lazy" alt="Die Bedwars-Karte mit ihren Inseln">
+  <div class="world-text">
+    <h2>Bedwars</h2>
+    <p>Vier Inseln, <b class="bronze">Bronze</b>, <b class="silver">Silber</b> und <b class="goldt">Gold</b>. Schütz dein Bett und hol dir die anderen.</p>
   </div>
 </section>
+
+<section class="world night" id="duels">
+  <div class="world-text">
+    <h2>Duels</h2>
+    <p>Eins gegen eins in eigenen Arenen, mit Wertung. Such dir ein Kit aus:</p>
+    <div class="hotbar" id="hotbar" role="group" aria-label="Duel-Kits">
+      <button type="button" aria-pressed="true" data-kit="Schwert" data-line="Der Klassiker."><img src="img/kit1.webp" alt="Schwert"></button>
+      <button type="button" aria-pressed="false" data-kit="Bogen" data-line="Abstand halten und treffen."><img src="img/kit2.webp" alt="Bogen"></button>
+      <button type="button" aria-pressed="false" data-kit="Axt" data-line="Weniger Schläge, mehr Wumms."><img src="img/kit3.webp" alt="Axt"></button>
+      <button type="button" aria-pressed="false" data-kit="UHC" data-line="Ohne Heilung."><img src="img/kit4.webp" alt="UHC"></button>
+      <button type="button" aria-pressed="false" data-kit="Sumo" data-line="Raus damit!"><img src="img/kit5.webp" alt="Sumo"></button>
+    </div>
+  </div>
+  <div class="kit" aria-live="polite">
+    <img id="kit-img" src="img/kit1.webp" alt="">
+    <strong id="kit-name">Schwert</strong>
+    <span id="kit-line">Der Klassiker.</span>
+  </div>
+</section>
+
+<section class="world lobby" id="lobby">
+  <div class="world-text">
+    <h2>In der Lobby</h2>
+    <p>Hier wartet man nicht nur rum.</p>
+  </div>
+  <div class="spot football" id="fussball">
+    <img src="img/fussball.webp" loading="lazy" alt="Das Fußballstadion mit vollen Rängen">
+    <h3>Fussball</h3><p>Ein ganzes Stadion in der Lobby.</p>
+  </div>
+  <div class="spot chess" id="schach">
+    <img src="img/schach.webp" loading="lazy" alt="Ein großes Schachbrett aus Blöcken">
+    <h3>Schach</h3><p>Gegen Freunde oder den Computer.</p>
+  </div>
+  <div class="spot chests" id="kisten">
+    <img src="img/kisten_nah.webp" width="1040" height="464" loading="lazy" alt="Vier Kisten stehen nebeneinander in der Lobby">
+    <div><h3>Kisten</h3><p>Vier Stück, bezahlt wird mit Coins. Manche gehen erst auf, wenn du lange genug gespielt hast. Die Rubin-Kiste zum Beispiel ab 10 Stunden.</p></div>
+  </div>
+</section>
+</div>
 
 <section id="bestenlisten" class="band">
   <h2 class="title">Bestenlisten</h2>
@@ -104,6 +139,7 @@
     <div class="tabs" id="tabs" role="tablist" aria-label="Bestenliste wählen"></div>
     <div id="board" role="tabpanel" aria-live="off"><p class="empty">Bestenliste wird geladen…</p></div>
   </div>
+  <p class="board-note">In der Lobby hängen die Tafeln auch, dort zusätzlich für heute und diese Woche.</p>
 </section>
 
 <section id="profil">
@@ -137,18 +173,35 @@
 
 <section id="einblicke">
   <h2 class="title">Einblicke</h2>
-  <div class="gallery swipe" id="gallery">
-    <figure class="wide"><img src="img/lobby_oben.webp" width="1787" height="985" loading="lazy" alt="Die Winterlobby von oben"><figcaption>Unsere Winterlobby von oben</figcaption></figure>
+  <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="Bilder, seitlich scrollbar">
+    <figure><img src="img/lobby_oben.webp" width="1787" height="985" loading="lazy" alt="Die Winterlobby von oben"><figcaption>Unsere Winterlobby von oben</figcaption></figure>
     <figure><img src="img/bestenlisten.webp" width="1066" height="878" loading="lazy" alt="Bestenlisten in der Lobby"><figcaption>Bestenlisten in der Lobby</figcaption></figure>
-    <figure><img src="img/kisten.webp" width="1450" height="876" loading="lazy" alt="Kisten in der Lobby"><figcaption>Kisten</figcaption></figure>
+    <figure><img src="img/kisten.webp" width="1450" height="876" loading="lazy" alt="Die Ecke mit den Kisten"><figcaption>Die Kisten-Ecke</figcaption></figure>
     <figure class="fit"><img src="img/lobby.webp" width="715" height="505" loading="lazy" alt="Spielmodus-Menü"><figcaption>Lobby-Menü</figcaption></figure>
-    <figure class="fit snowy"><img src="img/npcs.webp" width="1057" height="405" loading="lazy" alt="Eigene NPC-Figuren"><figcaption>Eigene NPCs</figcaption></figure>
-    <figure class="fit snowy wide low"><img src="img/moebel.webp" width="965" height="299" loading="lazy" alt="3D-Möbel"><figcaption>3D-Möbel</figcaption></figure>
+    <figure class="fit snowy"><img src="img/moebel.webp" width="965" height="299" loading="lazy" alt="3D-Möbel"><figcaption>3D-Möbel</figcaption></figure>
+  </div>
+</section>
+
+<section id="fragen">
+  <h2>Fragen</h2>
+  <div class="faq">
+    <details open><summary>Wie komme ich auf den Server?</summary><p>Komm auf unseren <a data-discord href="https://discord.gg/SxCm87GRJ" target="_blank" rel="noopener">Discord</a>. Dort steht die Server-IP.</p></details>
+    <details><summary>Muss ich mein Konto verknüpfen?</summary><p>Nein. Das brauchst du nur, wenn du deine Werte hier auf der Webseite sehen willst.</p></details>
+    <details><summary>Wie lange bleibt es verknüpft?</summary><p>30 Tage. Mit „Trennen“ im Profil löschst du die Verknüpfung sofort.</p></details>
+    <details><summary>Wofür sind Coins?</summary><p>Damit öffnest du die Kisten in der Lobby.</p></details>
+    <details><summary>Kann ich aus der Bestenliste raus?</summary><p>Ja. Schreib uns an <a href="mailto:info.nivaro@nivaromc.de">info.nivaro@nivaromc.de</a>.</p></details>
   </div>
 </section>
 </main>
 
-<div class="crew" aria-hidden="true"><img src="img/npcs.webp" width="1057" height="405" loading="lazy" alt=""></div>
+<section class="snowfight" id="spiel">
+  <h2>Schneeballschlacht</h2>
+  <p id="game-text" role="status">Triff die Figuren, bevor sie abtauchen. Du hast 20 Sekunden.</p>
+  <button class="gold" id="game-start" type="button">Los geht’s</button>
+  <div class="stage" id="stage">
+    <button type="button" tabindex="-1" aria-label="Figur 1"><img src="img/figur1.webp" alt="" draggable="false"></button><button type="button" tabindex="-1" aria-label="Figur 2"><img src="img/figur2.webp" alt="" draggable="false"></button><button type="button" tabindex="-1" aria-label="Figur 3"><img src="img/figur3.webp" alt="" draggable="false"></button><button type="button" tabindex="-1" aria-label="Figur 4"><img src="img/figur4.webp" alt="" draggable="false"></button><button type="button" tabindex="-1" aria-label="Figur 5"><img src="img/figur5.webp" alt="" draggable="false"></button>
+  </div>
+</section>
 <footer>
   <div class="foot-links">
     <a class="gold" data-discord href="https://discord.gg/SxCm87GRJ" target="_blank" rel="noopener">Zum Discord</a>
@@ -159,6 +212,6 @@
 </footer>
 
 <dialog id="zoom" aria-label="Bild groß ansehen"><img alt=""><p></p><button class="red-btn" type="button">Schließen</button></dialog>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
