@@ -1,5 +1,6 @@
 (function(){
 "use strict";
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var $=function(id){return document.getElementById(id)};
 var RANKS=["owner","co-owner","admin","mod","dev","builder","media","vipplus","vip","spieler"];
 var BOARDS=[["spielzeit","Spielzeit"],["coins","Coins"],["geld","SMP-Geld"],["duels","Duels"],["bedwars","Bedwars"]];
@@ -34,7 +35,13 @@ function drawLeader(){
 function pick(t,key){
   current=key;
   document.querySelectorAll("#tabs button").forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});
-  drawBoard();
+  drawBoard();animateBoard();
+}
+// Zeilen fliegen nacheinander rein; nicht bei jedem Aktualisieren, nur beim Wechseln
+function animateBoard(){
+  var b=$("board");b.classList.remove("play");void b.offsetWidth;b.classList.add("play");
+  [].forEach.call(b.children,function(r,i){r.style.setProperty("--i",i)});
+  clearTimeout(animateBoard.t);animateBoard.t=setTimeout(function(){b.classList.remove("play")},1600);
 }
 BOARDS.forEach(function(b){
   var t=el("button","",b[1]);t.type="button";t.setAttribute("role","tab");t.setAttribute("aria-controls","board");
@@ -113,7 +120,7 @@ refresh();profile();
 setInterval(function(){if(document.hidden)return;refresh();if(!$("logged-in").hidden)profile()},10000);
 
 // Schnee: läuft nur, solange der Startbildschirm zu sehen ist
-var c=$("snow"),x=c.getContext("2d"),flakes=[],running=false;
+var c=$("snow"),x=c.getContext("2d"),flakes=[],sparks=[],running=false;
 function size(){c.width=c.clientWidth;c.height=c.clientHeight}
 size();addEventListener("resize",size);
 for(var i=0;i<80;i++)flakes.push({x:Math.random(),y:Math.random(),s:3+Math.floor(Math.random()*3)*2,v:.00003+Math.random()*.00005,p:Math.random()*6,a:.35+Math.random()*.6});
@@ -123,9 +130,48 @@ function fall(t){
   var dt=Math.min(50,t-last);last=t;
   x.clearRect(0,0,c.width,c.height);x.fillStyle="#fff";
   flakes.forEach(function(f){f.y=(f.y+f.v*dt)%1;x.globalAlpha=f.a;x.fillRect((f.x*c.width+Math.sin(t/1400+f.p)*18)|0,(f.y*c.height)|0,f.s,f.s)});
+  sparks=sparks.filter(function(p){return p.life>0});
+  sparks.forEach(function(p){p.life-=dt;p.vy+=.0011*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=Math.min(1,p.life/300);x.fillStyle=p.c;x.fillRect(p.x|0,p.y|0,p.s,p.s)});
   requestAnimationFrame(fall);
 }
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches)new IntersectionObserver(function(e){
+// Schneeball-Explosion an der Stelle eines Elements
+function burst(e){
+  if(calm)return;
+  var a=e.getBoundingClientRect(),o=c.getBoundingClientRect(),cx=a.left-o.left+a.width/2,cy=a.top-o.top+a.height/2;
+  for(var i=0;i<46;i++){
+    var w=Math.random()*6.283,v=.12+Math.random()*.5;
+    sparks.push({x:cx,y:cy,vx:Math.cos(w)*v,vy:Math.sin(w)*v-.25,s:4+Math.floor(Math.random()*4)*3,life:500+Math.random()*600,c:Math.random()<.7?"#fff":"#b0d0f2"});
+  }
+}
+// Klick auf die Figur: springen und zur nächsten wechseln
+var fig=$("figure"),figNo=5,sizes={1:[181,350],2:[168,400],3:[178,377],4:[164,405],5:[177,381]};
+fig.onclick=function(){
+  if(fig.classList.contains("jump"))return;
+  fig.classList.add("jump");
+  setTimeout(function(){
+    figNo=figNo%5+1;var i=fig.querySelector("img");i.width=sizes[figNo][0];i.height=sizes[figNo][1];i.src="img/figur"+figNo+".webp";burst(fig);
+  },calm?0:210);
+  setTimeout(function(){fig.classList.remove("jump")},calm?0:620);
+};
+addEventListener("load",function(){for(var i=1;i<5;i++)new Image().src="img/figur"+i+".webp"});
+// Beim Scrollen ploppen die Karten auf
+if(!calm&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+    var n=0;
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var t=e.target;io.unobserve(t);
+      if(t.id==="board"){t.classList.remove("wait");animateBoard();return}
+      t.style.setProperty("--i",n++);t.classList.add("pop");t.classList.remove("wait");
+      t.addEventListener("animationend",function(){t.classList.remove("pop")},{once:true});
+    });
+  },{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".title,.mode,.tabs button,#board,.steps li,figure").forEach(function(e){
+    if(e.getBoundingClientRect().top<innerHeight)return;
+    e.classList.add("wait");io.observe(e);
+  });
+}
+if(!calm)new IntersectionObserver(function(e){
   var on=e[e.length-1].isIntersecting;if(on&&!running){running=true;requestAnimationFrame(fall)}else if(!on)running=false;
 }).observe(c);
 })();

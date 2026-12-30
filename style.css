@@ -2,6 +2,7 @@
 @font-face{font-family:Pixel;src:url(fonts/vt323-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{--ink:#060a1e;--night:#0b1430;--blue:#227ef0;--blue-hi:#54b0ff;--slab:#1a3e82;--slab-hi:#4c70b4;--dim:#102854;--dim-hi:#425a86;--green:#18b05c;--green-hi:#4ae28e;--shade:#404040;--ice:#b0d0f2;--block:Block,Pixel,sans-serif}
 b,strong{font-weight:400}
+.figure-btn{transform-origin:50% 100%}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -174,4 +175,59 @@ footer p{margin-top:12px}
  .pos{font-size:18px}.val{font-size:17px;padding-right:12px}.player{font-size:23px}
  .panel{padding:24px 16px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#snow{display:none}}
+
+/* Animationen */
+.figure-btn{border:0;background:none;cursor:pointer;color:inherit}
+.gold{position:relative;transition:translate .12s}
+.gold:hover{translate:0 -3px}
+.gold::after{content:"";position:absolute;top:7%;bottom:24%;left:0;right:3%;clip-path:polygon(0 0,100% 0,100% 100%,30px 100%,30px 74%,15px 74%,15px 50%,0 50%);pointer-events:none;background:linear-gradient(115deg,transparent 44%,#fff9 44% 49%,transparent 49% 51%,#fff6 51% 53%,transparent 53%) 130% 0/300% 100% no-repeat}
+.gold svg{transition:translate .15s steps(3)}
+.gold:hover svg{translate:8px 0}
+.slab{transition:translate .15s}
+.slab:hover,.slab:focus-visible{translate:-10px 0}
+.slab img,.feature img,.mode img,figure img{transition:scale .25s}
+.slab:hover img{scale:1.12}
+.feature,.mode,figure{overflow:hidden}
+.feature .strip,.mode div,figcaption{position:relative}
+.feature:hover img,.mode:hover img,figure:hover img{scale:1.06}
+.leader,.plate,.mode{transition:translate .15s}
+.leader:hover,.plate:hover,.mode:hover{translate:0 -5px}
+.counter i{animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:no-preference){
+ header::after{animation:edge .7s steps(9) backwards}
+ .logo{animation:drop .6s .15s cubic-bezier(.3,1.5,.5,1) backwards,float 4s .9s ease-in-out infinite}
+ .feature{animation:from-left .5s .3s cubic-bezier(.2,1.3,.4,1) backwards}
+ .leader{animation:from-left .5s .42s cubic-bezier(.2,1.3,.4,1) backwards}
+ .leader img{animation:peek .5s .85s cubic-bezier(.3,1.6,.5,1) backwards}
+ .figure-btn{animation:land .65s .35s backwards}
+ .hero-figure{transform-origin:50% 100%;animation:breathe 2.600s 1.1s ease-in-out infinite}
+ .figure-btn.jump{animation:jump .6s}
+ .plate{animation:pop .4s .75s cubic-bezier(.3,1.7,.5,1) backwards}
+ .gold.big{animation:pop .4s .9s cubic-bezier(.3,1.7,.5,1) backwards}
+ .right h2{animation:drop .5s .3s backwards}
+ .slabs li{animation:from-right .45s cubic-bezier(.2,1.3,.4,1) backwards}
+ .slabs li:nth-child(1){animation-delay:.35s}.slabs li:nth-child(2){animation-delay:.43s}.slabs li:nth-child(3){animation-delay:.51s}.slabs li:nth-child(4){animation-delay:.59s}.slabs li:nth-child(5){animation-delay:.67s}
+ .right .gold{animation:pop .4s .95s cubic-bezier(.3,1.7,.5,1) backwards}
+ .gold::after{animation:shine 4.500s 2s linear infinite}
+ .wait{opacity:0}
+ .pop{animation:pop-up .5s calc(var(--i,0)*80ms) cubic-bezier(.2,1.4,.4,1) backwards}
+ .play .row,.play .empty{animation:from-right .4s calc(var(--i,0)*70ms) cubic-bezier(.2,1.2,.4,1) backwards}
+ .play .bar i{animation:fill .8s calc(var(--i,0)*70ms + .25s) steps(16) backwards}
+ #code-box,#logged-in{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+ dialog[open]{animation:pop .25s cubic-bezier(.3,1.4,.5,1)}
+}
+@keyframes edge{from{translate:-45% 0}}
+@keyframes drop{from{translate:0 -60px;opacity:0}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes from-left{from{translate:-120px 0;opacity:0}}
+@keyframes from-right{from{translate:90px 0;opacity:0}}
+@keyframes peek{from{translate:0 100px}}
+@keyframes land{0%{translate:0 -110vh}55%{translate:0 0;scale:1 1}68%{scale:1.12 .86}84%{scale:.96 1.05}100%{scale:1 1}}
+@keyframes breathe{50%{scale:1.012 .982}}
+@keyframes jump{0%{scale:1.1 .85}35%{translate:0 -70px;scale:.94 1.08}70%{translate:0 0;scale:1 1}80%{scale:1.12 .86}100%{scale:1 1}}
+@keyframes pop{from{scale:.6;opacity:0}}
+@keyframes pop-up{from{translate:0 50px;scale:.94;opacity:0}}
+@keyframes fill{from{width:0}}
+@keyframes shine{0%{background-position:130% 0}22%,100%{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#snow{display:none}*,::before,::after{animation:none!important;transition:none!important}}
