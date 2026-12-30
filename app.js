@@ -30,8 +30,16 @@ function drawBoard(){
     box.append(el("p","empty",info?"Noch keine Einträge. Sei die Nummer 1!":failed?"Die Bestenliste ist gerade nicht erreichbar. Wir versuchen es gleich noch mal.":"Bestenliste wird geladen…"));return;
   }
   var top=Math.max(1,list[0].value);
+  // Die ersten drei stehen auf dem Treppchen, der Rest als Liste darunter
+  var stage=el("div","podium");box.append(stage);
   list.forEach(function(p,i){
-    var row=el("div","row"+(i?"":" first")),mid=el("div","mid"),name=el("div","player"),img=el("img"),bar=el("div","bar"),fill=el("i");
+    if(i<3){
+      var pod=el("div","pod p"+(i+1)),f=el("img","pod-fig"),r=el("img","pod-rank"),block=el("div","block");
+      f.src="img/figur"+[2,5,4][i]+".webp";f.alt="";badge(r,p.rank);
+      block.append(el("div","pos","#"+(i+1)),el("div","val",show(p.value,current)));
+      pod.append(f,r,el("div","player",p.name),block);stage.append(pod);return;
+    }
+    var row=el("div","row"),mid=el("div","mid"),name=el("div","player"),img=el("img"),bar=el("div","bar"),fill=el("i");
     badge(img,p.rank);name.append(p.name,img);
     fill.style.width=Math.min(100,p.value/top*100)+"%";bar.append(fill);mid.append(name,bar);
     row.append(el("div","pos","#"+(i+1)),mid,el("div","val",show(p.value,current)));box.append(row);
@@ -50,7 +58,7 @@ function pick(t,key){
 function animateBoard(){
   var b=$("board");b.classList.remove("play");void b.offsetWidth;b.classList.add("play");
   [].forEach.call(b.children,function(r,i){r.style.setProperty("--i",i)});
-  clearTimeout(animateBoard.t);animateBoard.t=setTimeout(function(){b.classList.remove("play")},1600);
+  clearTimeout(animateBoard.t);animateBoard.t=setTimeout(function(){b.classList.remove("play")},1900);
 }
 BOARDS.forEach(function(b){
   var t=el("button","",b[1]);t.type="button";t.setAttribute("role","tab");t.setAttribute("aria-controls","board");
@@ -129,6 +137,15 @@ if(demo){var note=el("p","demo","Design-Vorschau mit Beispieldaten");document.bo
 refresh();profile();
 setInterval(function(){if(document.hidden)return;refresh();if(!$("logged-in").hidden)profile()},10000);
 
+// Aktuellen Abschnitt im Menü markieren
+if("IntersectionObserver" in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting)document.querySelectorAll("nav a").forEach(function(a){
+      if(a.getAttribute("href")==="#"+e.target.id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+    });
+  })},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("#start,main section").forEach(function(e){spy.observe(e)});
+}
 // Schnee: läuft nur, solange der Startbildschirm zu sehen ist
 var c=$("snow"),x=c.getContext("2d"),flakes=[],sparks=[],running=false;
 function size(){c.width=c.clientWidth;c.height=c.clientHeight}
